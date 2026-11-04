@@ -41,7 +41,7 @@ button:focus{outline:none}
 <body>
 <div id="app"></div>
 <script>
-const LAST_UPDATED = "September 17, 2026";
+const LAST_UPDATED = "November 4, 2026";
 const C = {
   green:"#34FFA4", greenDim:"rgba(52,255,164,0.12)", greenMuted:"rgba(52,255,164,0.5)",
   periwinkle:"#C2D8FF", periwinkleDim:"rgba(194,216,255,0.12)",
@@ -221,6 +221,47 @@ const LI_AUG=[
   {date:"Aug 28",title:"We're Hiring — August Graphic",type:"Graphic",imp:677,eng:11.67,likes:12,clicks:61},
   {date:"Aug 31",title:"Repost — David on FreightWaves",type:"Picture",imp:242,eng:2.07,likes:3,clicks:1},
 ];
+// September 2026 · from Madi's Content Overview tracker (Nov 4 export). Types: LinkedIn Article + Link to Website → Link.
+const LI_SEP=[
+  {date:"Sep 1",title:"Q3 Consist Takeaways Carousel",type:"Graphic",imp:271,eng:36.53,likes:8,clicks:91},
+  {date:"Sep 2",title:"T3 Announcement Graphic",type:"Graphic",imp:389,eng:6.17,likes:12,clicks:12},
+  {date:"Sep 3",title:"Video Intro to T3",type:"Video",imp:771,eng:8.95,likes:20,clicks:46},
+  {date:"Sep 4",title:"National Read a Book Day",type:"Picture",imp:451,eng:5.99,likes:16,clicks:9},
+  {date:"Sep 7",title:"Talk Track Clip: Ask a Railroad Why Q2 Went So Well",type:"Video",imp:429,eng:5.83,likes:10,clicks:15},
+  {date:"Sep 8",title:"Values Video: Love Problems, Not Solutions",type:"Video",imp:397,eng:8.56,likes:10,clicks:22},
+  {date:"Sep 9",title:"Join Our Team: September Graphic",type:"Graphic",imp:755,eng:7.42,likes:17,clicks:38}, // CORRECTED: tracker eng cell duplicated CTR (5.03%). (17+1+38)/755 = 7.42%
+  {date:"Sep 14",title:"DDOT Episode 7 Announcement",type:"Graphic",imp:1117,eng:7.79,likes:41,clicks:46}, // CORRECTED: tracker shows 117 imp (dropped digit). 7.79% eng only works at 1,117: (41+46)/1117
+  {date:"Sep 15",title:"DDOT Episode 7 Link",type:"Link",imp:256,eng:7.42,likes:9,clicks:9},
+  {date:"Sep 16",title:"Morey Integration PR (LinkedIn Article)",type:"Link",imp:758,eng:7.92,likes:24,clicks:30},
+  {date:"Sep 17",title:"Chicago Steeped in Freight Rail History",type:"Graphic",imp:197,eng:21.83,likes:7,clicks:36},
+  {date:"Sep 18",title:"DDOT Clip: Knowledge Is Building",type:"Video",imp:257,eng:6.23,likes:2,clicks:14},
+  {date:"Sep 21",title:"DDOT Clip: Les Akin, You Heard It First",type:"Video",imp:1421,eng:15.62,likes:42,clicks:172}, // tracker CTR cell duplicates eng; true CTR = 172/1421 = 12.10% (CTR not displayed here)
+  {date:"Sep 22",title:"Talk Track Episode Drop",type:"Link",imp:324,eng:3.09,likes:6,clicks:4},
+  {date:"Sep 23",title:"Railroading Transition to Telematics (Article)",type:"Link",imp:228,eng:3.51,likes:4,clicks:3},
+  {date:"Sep 24",title:"How Many Chuggas?",type:"Video",imp:745,eng:14.06,likes:25,clicks:64},
+  {date:"Sep 25",title:"Chuggas Poll",type:"Poll",imp:205,eng:6.34,likes:4,clicks:9},
+  {date:"Sep 28",title:"Talk Track Clip: BNSF Access",type:"Video",imp:312,eng:6.41,likes:3,clicks:17},
+  {date:"Sep 29",title:"Rail Operating System (LinkedIn Article)",type:"Link",imp:457,eng:5.25,likes:5,clicks:18},
+  {date:"Sep 30",title:"Podcast Chart Graphic",type:"Graphic",imp:359,eng:4.46,likes:9,clicks:7},
+];
+// October 2026 · same tracker. Oct 26 DDOT announcement has 0 clicks; internally consistent (6/224 = 2.68%), just low.
+const LI_OCT=[
+  {date:"Oct 2",title:"Telegraph's Telegram Announcement",type:"Graphic",imp:346,eng:7.51,likes:12,clicks:12},
+  {date:"Oct 6",title:"Talk Track Clip: Is the UP Merger Still Worth It?",type:"Video",imp:535,eng:6.54,likes:15,clicks:19},
+  {date:"Oct 7",title:"Telegraph's Telegram #2 + Signup",type:"Link",imp:352,eng:6.53,likes:9,clicks:13},
+  {date:"Oct 8",title:"Where in the World Is Your Freight Rail Data? Infographic",type:"Graphic",imp:385,eng:30.91,likes:5,clicks:112},
+  {date:"Oct 13",title:"Congrats to Brian + Harris on the Marathon",type:"Picture",imp:1618,eng:8.96,likes:59,clicks:75},
+  {date:"Oct 14",title:"Railcar Astrology Carousel",type:"Graphic",imp:101,eng:12.87,likes:1,clicks:11},
+  {date:"Oct 15",title:"Day in the Life of Shachar Carousel",type:"Graphic",imp:539,eng:50.83,likes:15,clicks:259},
+  {date:"Oct 20",title:"Conductor Charlie in Australia",type:"Picture",imp:286,eng:38.81,likes:7,clicks:103},
+  {date:"Oct 21",title:"Spooky Facts About Freight Rail Carousel",type:"Graphic",imp:259,eng:40.93,likes:3,clicks:103},
+  {date:"Oct 22",title:"Freight Rail Facts from Around the World",type:"Graphic",imp:305,eng:29.18,likes:5,clicks:84},
+  {date:"Oct 26",title:"Next DDOT Episode Announcement",type:"Graphic",imp:224,eng:2.68,likes:6,clicks:0},
+  {date:"Oct 27",title:"DDOT: How to Lose a Shipper in 10 Days (Link)",type:"Link",imp:417,eng:2.88,likes:6,clicks:6},
+  {date:"Oct 28",title:"DDOT Shippers Clip 1",type:"Video",imp:295,eng:5.08,likes:7,clicks:8},
+  {date:"Oct 29",title:"National Cat Day",type:"Picture",imp:359,eng:82.17,likes:12,clicks:281},
+  {date:"Oct 30",title:"Train on Pie Picture",type:"Picture",imp:220,eng:5.91,likes:7,clicks:6},
+];
 const LI_2025=[
   {m:"Jan",posts:9,avgEng:27.2,reactions:302,clicks:222,followers:27},
   {m:"Feb",posts:5,avgEng:14.6,reactions:152,clicks:445,followers:24},
@@ -251,6 +292,13 @@ const GA_MAY=[47,59,55,63,50,63,42,71,175,113,104,89,80,71,124,128,116,97,84,76,
 // starting Aug 23 tied to the Q3 Market Consist page launch, staying elevated through
 // month-end. Treat as directional, not exact — real total for the month is 3,597 sessions.
 const GA_AUG=[70,75,85,95,90,65,60,65,90,55,75,80,78,95,68,62,75,70,82,68,88,75,370,260,200,225,185,210,160,140,250];
+// September daily ACTIVE USERS (not sessions). No daily sessions table was available.
+// ⚠ Sep 7 (Labor Day) spike: 269 users, 264 brand new, no LinkedIn driver → likely bot/crawler traffic.
+const GA_SEP=[166,177,154,125,38,64,269,92,104,85,59,51,75,135,146,108,91,86,52,77,66,78,75,89,56,49,103,74,81,40];
+// October daily ACTIVE USERS = new + returning by day (Generate Leads overview export).
+// Daily sum (2,166) > monthly unique users (2,053) because users who return on multiple days count each day.
+// ⚠ Sundays (Oct 4, 11) jump to 94/110 with ~0 returning users while Saturdays sit near 30 → crawler pattern, not real visitors.
+const GA_OCT=[90,97,29,94,92,87,94,84,91,37,110,70,90,89,60,55,32,67,67,80,69,46,82,32,77,63,87,49,59,49,38];
 const GA_2025_SESSIONS=[1706,1495,3631,2101,1828,2282,2042,2251,1802,2392,2524,2538];
 const GA_26_MO=[
   {m:"Jan",users:3192,sessions:3727,pv:4689},
@@ -261,70 +309,83 @@ const GA_26_MO=[
   {m:"Jun",users:1900,sessions:2352,pv:3100},
   {m:"Jul",users:1891,sessions:2293,pv:3407},
   {m:"Aug",users:2990,sessions:3597,pv:5059},
+  // Sep: sessions = Traffic Acquisition total, PV = Pages & Screens total, users = new + returning (same as Aug).
+  {m:"Sep",users:2721,sessions:3355,pv:4667},
+  // Oct: users 2,053 = "All Users" audience (Generate Leads overview). Sessions 2,372 = sum of Traffic
+  // Acquisition channels. PV 3,047 = sum of Pages & Screens views. ⚠ Ashburn 336 + Singapore 147 + Boardman 51
+  // = 534 users (26%) are datacenter/bot cities; China adds another 261. Flagged, not filtered.
+  {m:"Oct",users:2053,sessions:2372,pv:3047},
 ];
 const GA_25_MO=[
   {m:"Jan",users:1359,sessions:1706},{m:"Feb",users:1224,sessions:1495},
   {m:"Mar",users:2996,sessions:3631},{m:"Apr",users:1543,sessions:2101},
   {m:"May",users:1435,sessions:1828,pv:2675},{m:"Jun",users:1868,sessions:2282,pv:3711},
   {m:"Jul",users:1695,sessions:2042,pv:3298},{m:"Aug",users:1809,sessions:2251,pv:3239},
+  {m:"Sep",users:1513,sessions:1802,pv:2566},{m:"Oct",users:2014,sessions:2392,pv:3275},
 ];
 
 // ── PODCAST DATA ──
-const POD_UPDATED="October 9, 2026"; // change this when podcast data is refreshed
-// Refreshed from Buzzsprout overview, apps + episode download exports pulled Oct 9, 2026.
-// DDOT's account is the original legacy Buzzsprout account. Its all-time total (1,118) still
+const POD_UPDATED="November 4, 2026"; // change this when podcast data is refreshed
+// Refreshed from Buzzsprout overview, episode downloads + Apps & Devices (all episodes) pulled Nov 4, 2026.
+// DDOT's account is the original legacy Buzzsprout account. Its all-time total (1,163) still
 // includes pre-split Talk Track episodes. Episode-level split, checked to the download:
-//   DDOT-only episodes = 781 · Talk Track episodes on legacy account = 337 · total = 1,118
-const POD_ALLTIME=1118, POD_DDOT_ONLY=781, POD_LAST7=4, POD_LAST30=80, POD_LAST90=179, POD_PREDICTED_NEXT=26;
+//   DDOT-only episodes = 819 · Talk Track episodes on legacy account = 344 · total = 1,163
+const POD_ALLTIME=1163, POD_DDOT_ONLY=819, POD_LAST7=11, POD_LAST30=49, POD_LAST90=202, POD_PREDICTED_NEXT=26;
 
-// Talk Track's standalone account (split off in May). 217 all-time = 163 from episodes
-// released since the split + 54 from the pre-split back catalog mirrored onto this feed.
-// Pre-split episodes' main download history still lives on the legacy account (337).
-const TT_ALLTIME=217, TT_LAST7=2, TT_LAST30=79, TT_LAST90=172, TT_PREDICTED_NEXT=23;
+// Talk Track's standalone account (split off in May). 241 all-time = 181 from episodes released
+// since the split + 59 from the pre-split back catalog mirrored onto this feed + 1 on the Nov 4
+// scheduled episode. Pre-split history on the legacy account = 344, so Talk Track all-in = 585.
+// No Talk Track episode published in October (Sep 21 → Nov 4).
+const TT_ALLTIME=241, TT_LEGACY=344, TT_LAST7=4, TT_LAST30=24, TT_LAST90=159, TT_PREDICTED_NEXT=22;
+// Apps + devices are now ALL EPISODES (previously last 5 episodes).
 const TT_APPS=[
-  {app:"Apple Podcasts", pct:43, count:46, color:"#FC3C44"},
-  {app:"Web Browser",    pct:21, count:23, color:"#6C9CFC"},
-  {app:"Unknown",        pct:10, count:11, color:"#5C6370"},
-  {app:"Spotify",        pct:6,  count:6,  color:"#1DB954"},
-  {app:"Podcast Addict", pct:6,  count:6,  color:"#00BFFF"},
+  {app:"Apple Podcasts",          pct:37, count:91, color:"#FC3C44"},
+  {app:"Web Browser",             pct:23, count:56, color:"#6C9CFC"},
+  {app:"Unknown",                 pct:16, count:40, color:"#5C6370"},
+  {app:"Buzzsprout Embed Player", pct:6,  count:16, color:"#FFD166"},
+  {app:"Spotify",                 pct:6,  count:15, color:"#1DB954"},
 ];
+// Legacy account, all episodes (includes pre-split Talk Track listens).
 const POD_APPS=[
-  {app:"Apple Podcasts",          pct:41,count:72,color:"#FC3C44"},
-  {app:"Unknown",                 pct:15,count:26,color:"#5C6370"},
-  {app:"Spotify",                 pct:13,count:23,color:"#1DB954"},
-  {app:"Web Browser",             pct:13,count:23,color:"#6C9CFC"},
-  {app:"Buzzsprout Embed Player", pct:6, count:10,color:"#FFD166"},
+  {app:"Apple Podcasts",          pct:46,count:544,color:"#FC3C44"},
+  {app:"Web Browser",             pct:18,count:214,color:"#6C9CFC"},
+  {app:"Spotify",                 pct:14,count:166,color:"#1DB954"},
+  {app:"Buzzsprout Embed Player", pct:5, count:64, color:"#FFD166"},
+  {app:"Unknown",                 pct:5, count:60, color:"#5C6370"},
 ];
-// DDOT-only episodes from the legacy account (Talk Track episodes excluded). Sums to 781.
+const POD_DEVICES={ddot:{iphone:63,mobile:70},tt:{iphone:43,mobile:48}};
+// DDOT-only episodes from the legacy account (Talk Track episodes excluded). Sums to 819.
+// Note: Buzzsprout tags both (Rail)Car Talk and From RACS to Rail Leasing as S2 E5.
 const DDOT_EPS=[
-  {title:"The Age of Visibility",              dl:298,date:"Jun '25"},
+  {title:"The Age of Visibility",              dl:299,date:"Jun '25"},
   {title:"Don't Dwell On It: Prototype",       dl:63, date:"Jan '25"},
-  {title:"Much Ado About Shipping",            dl:52, date:"Aug '25"},
-  {title:"(Rail)Car Talk",                     dl:44, date:"Jun '26"},
-  {title:"From RACS to Rail Leasing",          dl:44, date:"Jun '26"},
-  {title:"The Fast + the Cautious",            dl:44, date:"Mar '26"},
-  {title:"The Tell-Tale Yard",                 dl:40, date:"Oct '25"},
-  {title:"The Little Bet Club",                dl:40, date:"Feb '26"},
-  {title:"Rail in the Time of AI",             dl:39, date:"Dec '25"},
-  {title:"Lessor is More",                     dl:36, date:"May '26"},
-  {title:"The Long + the Short of It",         dl:33, date:"Aug '26"},
+  {title:"Much Ado About Shipping",            dl:53, date:"Aug '25"},
+  {title:"The Fast + the Cautious",            dl:47, date:"Mar '26"},
+  {title:"(Rail)Car Talk",                     dl:46, date:"Jun '26"},
+  {title:"From RACS to Rail Leasing",          dl:45, date:"Jun '26"},
+  {title:"The Tell-Tale Yard",                 dl:43, date:"Oct '25"},
+  {title:"The Little Bet Club",                dl:41, date:"Feb '26"},
+  {title:"Rail in the Time of AI",             dl:40, date:"Dec '25"},
+  {title:"Lessor is More",                     dl:39, date:"May '26"},
+  {title:"The Long + the Short of It",         dl:36, date:"Aug '26"},
   {title:"As the Rail Turns",                  dl:28, date:"Jan '26"},
-  {title:"Good Freight Hunting",               dl:20, date:"Sep '26"},
+  {title:"Good Freight Hunting",               dl:26, date:"Sep '26"},
+  {title:"How to Lose a Shipper in 10 Days",   dl:13, date:"Oct '26"},
 ];
-// Talk Track episodes released on the standalone account since the May split. Sums to 163.
+// Talk Track episodes released on the standalone account since the May split. Sums to 181.
 // FLAG: Q3 2026 Freight Rail Forecast shows a Sep 10 publish date in Buzzsprout, but the
 // LinkedIn episode post went out Aug 25. Using Buzzsprout's date; confirm with Madi.
 const TT_EPS=[
-  {title:"Reading the Revised UP-NS Filing",              dl:35,date:"Aug '26"},
-  {title:"Q3 2026 Freight Rail Forecast",                 dl:25,date:"Sep '26"},
-  {title:"Freight Cycles Explained",                      dl:21,date:"Jul '26"},
-  {title:"Freight vs Fiction",                            dl:20,date:"Aug '26"},
-  {title:"STB Greenlights UPNS Merger Application",       dl:17,date:"Jun '26"},
+  {title:"Reading the Revised UP-NS Filing",              dl:37,date:"Aug '26"},
+  {title:"Q3 2026 Freight Rail Forecast",                 dl:28,date:"Sep '26"},
+  {title:"Freight vs Fiction",                            dl:23,date:"Aug '26"},
+  {title:"Freight Cycles Explained",                      dl:22,date:"Jul '26"},
+  {title:"UP-NS Merger Concessions + BNSF's Barstow Bet", dl:21,date:"Sep '26"},
+  {title:"STB Greenlights UPNS Merger Application",       dl:18,date:"Jun '26"},
   {title:"Union Pacific + Norfolk Southern Merger Filing",dl:17,date:"May '26"},
-  {title:"UP-NS Merger Concessions + BNSF's Barstow Bet", dl:15,date:"Sep '26"},
-  {title:"Merger Update: CN Settlement + Q2 Earnings",    dl:13,date:"Jul '26"},
+  {title:"Merger Update: CN Settlement + Q2 Earnings",    dl:15,date:"Jul '26"},
 ];
-// FLAG (Oct 9): the Feb–Apr '26 values below (30, 34, 14) don't match Buzzsprout's DDOT
+// FLAG (Oct 9, still open Nov 4): the Feb–Apr '26 values below (30, 34, 14) don't match Buzzsprout's DDOT
 // all-time curve, which reads roughly 85 / 56 / 75 for those months, and several 2025 points
 // look a month off. These values appear to have been read off the curve, not pulled as exact
 // monthly totals. Replace the full series once Custom-range monthly totals are pulled.
@@ -395,7 +456,9 @@ function getPosts(){
   if(period==="jun") return LI_JUN;
   if(period==="jul") return LI_JUL;
   if(period==="aug") return LI_AUG;
-  return [...LI_JAN,...LI_FEB,...LI_MAR,...LI_APR,...LI_MAY,...LI_JUN,...LI_JUL,...LI_AUG];
+  if(period==="sep") return LI_SEP;
+  if(period==="oct") return LI_OCT;
+  return [...LI_JAN,...LI_FEB,...LI_MAR,...LI_APR,...LI_MAY,...LI_JUN,...LI_JUL,...LI_AUG,...LI_SEP,...LI_OCT];
 }
 function getActive(){return getPosts().filter(p=>p.eng>0);}
 
@@ -408,15 +471,18 @@ function pLabel(){
   if(period==="jun") return "June 2026";
   if(period==="jul") return "July 2026";
   if(period==="aug") return "August 2026";
+  if(period==="sep") return "September 2026";
+  if(period==="oct") return "October 2026";
   if(period==="2025") return "2025 Full Year";
-  return "Jan–Aug 2026 YTD";
+  return "Jan–Oct 2026 YTD";
 }
 
 function liStats(){
   const active=getActive();
-  // Confirmed from Madi's LinkedIn follower growth tracker (Dec '25 → Aug '26).
-  const followers={jan:98,feb:22,mar:15,apr:45,may:76,jun:42,jul:41,aug:57,ytd:396};
-  const totalFollowers={jan:2335,feb:2357,mar:2372,apr:2417,may:2493,jun:2535,jul:2576,aug:2633,ytd:2633};
+  // Confirmed from Madi's LinkedIn follower growth tracker (Dec '25 → Oct '26).
+  // YTD new followers = gross sum of monthly new followers (531); net change is 2,278 → 2,768 = +490.
+  const followers={jan:98,feb:22,mar:15,apr:45,may:76,jun:42,jul:41,aug:57,sep:81,oct:54,ytd:531};
+  const totalFollowers={jan:2335,feb:2357,mar:2372,apr:2417,may:2493,jun:2535,jul:2576,aug:2633,sep:2714,oct:2768,ytd:2768};
   return {
     posts:getPosts().length,
     imp:sumK(active,"imp"),
@@ -437,6 +503,8 @@ function gaStats(){
   if(period==="jun") return GA_26_MO[5];
   if(period==="jul") return GA_26_MO[6];
   if(period==="aug") return GA_26_MO[7];
+  if(period==="sep") return GA_26_MO[8];
+  if(period==="oct") return GA_26_MO[9];
   return {
     users:GA_26_MO.reduce((s,m)=>s+m.users,0),
     sessions:GA_26_MO.reduce((s,m)=>s+m.sessions,0),
@@ -514,6 +582,8 @@ function buildPills(){
     <button class="pill ${period==="jun"?"active":""}" data-period="jun">June</button>
     <button class="pill ${period==="jul"?"active":""}" data-period="jul">July</button>
     <button class="pill ${period==="aug"?"active":""}" data-period="aug">August</button>
+    <button class="pill ${period==="sep"?"active":""}" data-period="sep">September</button>
+    <button class="pill ${period==="oct"?"active":""}" data-period="oct">October</button>
     <button class="pill ${period==="2025"?"active":""}" data-period="2025">2025 Full Year</button>
   </div>`;
 }
@@ -592,7 +662,7 @@ function buildLinkedin(){
     </div>`;
   }).join("");
 
-  const prevEng={jan:"vs 27.2% Jan '25",feb:"vs 14.6% Feb '25",mar:"vs 17.6% Mar '25",apr:"vs 13.0% Apr '25",may:"2026",jun:"2026",jul:"vs 16.4% Jul '25",aug:"vs 18.0% Aug '25",ytd:"Jan–Aug 2026"};
+  const prevEng={jan:"vs 27.2% Jan '25",feb:"vs 14.6% Feb '25",mar:"vs 17.6% Mar '25",apr:"vs 13.0% Apr '25",may:"2026",jun:"2026",jul:"vs 16.4% Jul '25",aug:"vs 18.0% Aug '25",sep:"vs 13.1% Sep '25",oct:"vs 10.8% Oct '25",ytd:"Jan–Oct 2026"};
   const stories={
     jan:`January was headlined by <strong style="color:${C.green}">AITX Partnership</strong> (1,240 imp, 47 reactions) + <strong style="color:${C.green}">Charlie at MARS</strong> (1,482 imp, 17.6% eng). Market Consist PDF hit 34% engagement with 110 clicks. Closed with +98 new followers.`,
     feb:`<strong style="color:${C.green}">Day in the Life: Caleb dominated</strong> with 77.8% engagement + 614 clicks. Valentine's content averaged 37% combined. The Railroads Friends blog sparked a late-month website surge. 18 posts = 3.6x February 2025 cadence.`,
@@ -602,12 +672,14 @@ function buildLinkedin(){
     jun:`June's standout was <strong style="color:${C.green}">Day in the Life of TA</strong> — 81% engagement, the highest of any post this year. The DDOT Erica Ray announcement led on reach (1,397 imp). One Year DDOT Blooper Reel (12.7% eng) marked the podcast's anniversary. Rail ETA Carousel hit 43.8% eng — another strong showing for the carousel format.`,
     jul:`July's top two posts were both people-first, behind-the-scenes content: <strong style="color:${C.green}">Day One at MARS Photos</strong> (60.5% eng, 2,252 imp, 1,321 clicks) and <strong style="color:${C.green}">Day in the Life: Freight Rail Conference</strong> (48.1% eng, 296 clicks) — the conference week clearly resonated. Pricing Carousel Infographic (42.8% eng) kept the carousel format's streak alive. Merger/news recap posts underperformed (3–10% eng), reinforcing that narrative + visual framing beats straight recaps.`,
     aug:`<strong style="color:${C.green}">National Dog Day</strong> was the runaway winner — 58.3% eng and 671 clicks off a simple picture post. The AITX + Telegraph Triathlon photos (28.3% eng, 1,427 imp) and the Freight vs Fiction Carousel Infographic (43.8% eng, 355 clicks) rounded out a strong month for visual, people-first content. The Freight Rail Jargon Emoji Game + its answers post both cleared 30–46% engagement — proof interactive/game-style formats are worth repeating. Merger-news link posts again lagged (3–8% eng). Closed the month at <strong style="color:${C.green}">+57 new followers</strong>, bringing the total to 2,633.`,
-    ytd:`<strong style="color:${C.green}">${s.posts} posts in Jan–Aug 2026</strong> — cadence has stayed well above 2025's pace all year. The content formula is consistent: <strong style="color:${C.green}">team photos + infographics + industry analysis + interactive/game formats</strong>. Followers have grown from 2,278 to 2,633 (+355, +16%) since the start of the year — a steady climb every single month, no dips.`,
+    sep:`September was a <strong style="color:${C.green}">reach month</strong>: 20 posts and 10,099 impressions, with three posts clearing 1,000. The <strong style="color:${C.green}">Les Akin "You Heard It First" DDOT clip</strong> was the standout (1,421 imp, 15.6% eng, 172 clicks), the best a podcast clip has done all year. The T3 launch posts (intro video 771 imp) and the Morey integration PR (758 imp) carried the product news. The Q3 Consist Takeaways Carousel led on engagement at 36.5%, and How Many Chuggas? (14.1%, 16 comments) shows the interactive format still works. Link + article posts lagged again (3–5% eng). Closed at <strong style="color:${C.green}">+81 new followers</strong> (3.1% growth), the best month since January.`,
+    oct:`October posted less (15 posts vs. 20 in September) but hit <strong style="color:${C.green}">22.1% avg engagement</strong> and 1,092 clicks, the most clicks per post (73) of any month this year. <strong style="color:${C.green}">National Cat Day hit 82.2%</strong>, edging Day in the Life of TA (81.0%) as the highest-engagement post of 2026. Day in the Life of Shachar (50.8%) proves that series keeps delivering, and the carousel run (Spooky Facts 40.9%, Charlie in Australia 38.8%, Freight Rail Data infographic 30.9%) carried the month. The Brian + Harris marathon congrats led on reach (1,618 imp, 59 reactions). The tradeoff: impressions per post dropped to 416, below the 550 goal, and the DDOT Shippers episode posts were the month's weakest (2.7–5.1% eng). +54 followers (2.0% growth) brought the total to 2,768.`,
+    ytd:`<strong style="color:${C.green}">${s.posts} posts in Jan–Oct 2026</strong> — cadence has stayed well above 2025's pace all year. The content formula is consistent: <strong style="color:${C.green}">team photos + infographics + industry analysis + interactive/game formats</strong>. Followers have grown from 2,278 to 2,768 (+490 net, +21.5%) since the start of the year, a steady climb every single month with no dips. September (+81) and October (+54) kept the pace up into the fall.`,
   };
 
   return `<div style="text-align:center;margin-bottom:16px"><span style="font-size:15px;font-weight:700">${pl} · LinkedIn</span></div>
   <div class="kpi-grid">
-    ${kpi("Total Posts",s.posts,period==="ytd"?"Jan–Aug 2026":pLabel())}
+    ${kpi("Total Posts",s.posts,period==="ytd"?"Jan–Oct 2026":pLabel())}
     ${kpi("Total Impressions",fmt(s.imp),Math.round(s.imp/s.posts).toLocaleString()+" avg per post")}
     ${kpi("Avg Engagement",s.eng+"%",prevEng[period]||"2026")}
     ${kpi("Total Clicks",fmt(s.clicks),Math.round(s.clicks/s.posts)+" avg per post")}
@@ -659,6 +731,8 @@ function buildWebsite(){
     jun:{cur:[1900,2352,3100],prev:[1868,2282,3711],label:"Jun"},
     jul:{cur:[1891,2293,3407],prev:[1695,2042,3298],label:"Jul"},
     aug:{cur:[2990,3597,5059],prev:[1809,2251,3239],label:"Aug"},
+    sep:{cur:[2721,3355,4667],prev:[1513,1802,2566],label:"Sep"},
+    oct:{cur:[2053,2372,3047],prev:[2014,2392,3275],label:"Oct"},
   };
   const yoy=yoyMap[period];
   const yoyCards=yoy?["Users","Sessions","Page Views"].map((l,i)=>{
@@ -681,17 +755,19 @@ function buildWebsite(){
     jun:`June brought <strong style="color:${C.green}">1.9K users</strong> and 3.1K page views, with Home–Telegraph as the clear top page (1.7K views). Engaged sessions per active user (0.43) and avg engagement time (19s) both ran ahead of the Jan–Jun average — a sign traffic quality held up even as the DDOT Erica Ray episodes drove volume. Users about flat YoY (1,900 vs. 1,868).`,
     jul:`July's traffic was <strong style="color:${C.green}">homepage-heavy</strong> — 1,754 of 3,407 total page views (51%) landed on the homepage alone. The July 15/26 Talk Track episode pages and the Trestle + Triathlon announcement pages picked up modest but real traffic. Watch out: Singapore, Ashburn, and Boardman show up as top "cities" in the raw geo data — all three are cloud/datacenter hubs, so July's 1,891 users figure likely carries some bot inflation, similar to the Q1 pattern already flagged elsewhere in this dashboard. Users essentially flat YoY (1,891 vs. 1,695, +12%).`,
     aug:`August's story is the <strong style="color:${C.green}">Q3 Market Consist landing page</strong> — 1,520 page views (30% of the month's total) and 841 active users, and the clear driver of the late-month spike starting Aug 23. Direct traffic dominated the channel mix at 73%, with Organic Search a distant second at 12%. Users nearly doubled YoY (2,990 vs. 1,809, +65%). Same bot-traffic caveat as prior months applies: Singapore (386), Ashburn (200), and Boardman (55) all show up again as top "cities," and quark.cn shows up as a top traffic source (98 sessions) — likely crawler activity, not real visitors.`,
-    ytd:`<strong style="color:${C.green}">~20K users + 23.5K sessions in Jan–Aug 2026</strong> — up significantly vs. same period 2025. LinkedIn remains the primary traffic spike driver, and August's Q3 Market Consist page launch was the single biggest traffic event since the AITX press release in January. Organic Social traffic delivers the highest quality visits per session.`,
+    sep:`September held most of August's lift: <strong style="color:${C.green}">2,721 users + 3,355 sessions</strong>, up 80% and 86% YoY. The early-month run (Sep 1–2, ~170 users/day) carried over from the Q3 Market Consist launch and the T3 announcement. Bot caveat: Singapore, Ashburn, and Boardman made up ~23% of users, the Sep 7 (Labor Day) spike of 269 users was almost entirely new users with no LinkedIn driver, and an unrecognized "afjfyfggfe / email" source showed up. The daily chart shows active users, not sessions, for this month.`,
+    oct:`October came in at <strong style="color:${C.green}">2,053 users, 2,372 sessions + 3,047 page views</strong>, a pullback from September and roughly flat YoY (users +2%, sessions −1%). Without a Consist edition or big launch, traffic was homepage-heavy (1,670 views, 55%), with <strong style="color:${C.green}">Careers as the #2 page (263 views)</strong>, in step with the hiring posts. The new Telegraph's Telegram page picked up 61 views. Quality signals came from Organic Social (60% engagement rate) + Organic Search (50%), and AI Assistant traffic is small (14 sessions) but the most engaged at 54s per session. Bot caveat: Ashburn, Singapore, + Boardman were 534 users (26%), China added 261 more, and Sunday spikes with near-zero returning users look like crawlers. Email's 196 sessions came in at 11% engagement + 3.7s, so treat that as link scanners until the newsletter's own click data confirms it.`,
+    ytd:`<strong style="color:${C.green}">24.7K users + 29.1K sessions in Jan–Oct 2026</strong>, up 41% and 35% vs. the same period in 2025. LinkedIn remains the primary traffic spike driver, and August's Q3 Market Consist page launch was the single biggest traffic event since the AITX press release in January. Organic Social traffic delivers the highest quality visits per session.`,
   };
 
   return `<div style="text-align:center;margin-bottom:16px"><span style="font-size:15px;font-weight:700">${pl} · Website</span></div>
   <div class="kpi-grid">
-    ${kpi("Active Users",fmt(g.users),period==="ytd"?"Jan–Aug 2026 total":pl)}
-    ${kpi("Sessions",fmt(g.sessions),period==="ytd"?"Jan–Aug 2026 total":pl)}
-    ${kpi("Page Views",fmt(g.pv),period==="ytd"?"Jan–Aug 2026 total":pl)}
+    ${kpi("Active Users",fmt(g.users),period==="ytd"?"Jan–Oct 2026 total":pl)}
+    ${kpi("Sessions",fmt(g.sessions),period==="ytd"?"Jan–Oct 2026 total":pl)}
+    ${kpi("Page Views",fmt(g.pv),period==="ytd"?"Jan–Oct 2026 total":pl)}
   </div>
   ${yoy?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">${yoyCards}</div>`:""}
-  ${secHTML("📈","Daily Traffic","Sessions by day")}
+  ${secHTML("📈","Daily Traffic",["sep","oct"].includes(period)?"Active users by day · daily sessions not available for this month":"Sessions by day · YTD view excludes months without daily sessions")}
   ${["jun","jul"].includes(period)
     ? `<div class="card" style="font-size:11px;color:${C.t3};text-align:center;padding:30px 16px">Daily breakdown isn't in yet for ${pl} — GA4 only gave us the monthly rollup. Pull a daily custom report for this month and I'll chart it.</div>`
     : `<div class="card"><canvas id="chartGA"></canvas></div>`}
@@ -808,8 +884,13 @@ function buildPodcast(){
   <div class="kpi-grid">
     <div class="card" style="flex:1">
       <div class="kpi-label">Top Platform</div>
-      <div style="font-size:14px;font-weight:700;color:${C.t1}">🍎 Apple Podcasts <span style="color:${C.green}">41%</span> · 🟢 Spotify <span style="color:${C.green}">13%</span></div>
-      <div class="kpi-sub">Last 5 episodes · Buzzsprout data</div>
+      <div style="font-size:14px;font-weight:700;color:${C.t1}">🍎 Apple Podcasts <span style="color:${C.green}">46%</span> · 🟢 Spotify <span style="color:${C.green}">14%</span></div>
+      <div class="kpi-sub">All episodes · legacy account</div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="kpi-label">Top Device</div>
+      <div style="font-size:14px;font-weight:700;color:${C.t1}">📱 Apple iPhone <span style="color:${C.green}">${POD_DEVICES.ddot.iphone}%</span></div>
+      <div class="kpi-sub">Mobile ${POD_DEVICES.ddot.mobile}% of all listens · DDOT legacy account</div>
     </div>
     <div class="card" style="flex:1">
       <div class="kpi-label">Next Episode Forecast</div>
@@ -821,7 +902,7 @@ function buildPodcast(){
   <div class="card"><canvas id="chartPod"></canvas></div>
   ${secHTML("🎙","Talk Track — Standalone Account","New Buzzsprout account since the May split · pre-split episode history lives on the legacy account")}
   <div class="kpi-grid">
-    ${kpi("All-Time Downloads",fmt(TT_ALLTIME),"Since account split")}
+    ${kpi("All-Time Downloads",fmt(TT_ALLTIME),"Standalone account · "+fmt(TT_ALLTIME+TT_LEGACY)+" incl. legacy history")}
     ${kpi("Last 30 Days",TT_LAST30,"Downloads")}
     ${kpi("Last 90 Days",TT_LAST90,"Downloads")}
     ${kpi("Last 7 Days",TT_LAST7,"Downloads")}
@@ -829,9 +910,10 @@ function buildPodcast(){
   <div class="card" style="margin-bottom:8px">
     <div class="kpi-label">Talk Track — Next Episode Forecast</div>
     <div style="font-size:14px;font-weight:700;color:${C.t1}">📊 <span style="color:${C.green}">${TT_PREDICTED_NEXT} downloads</span> expected · Buzzsprout Podcast Predictor</div>
+    <div class="kpi-sub">Top device: Apple iPhone ${POD_DEVICES.tt.iphone}% · Mobile ${POD_DEVICES.tt.mobile}% · Computer 30%</div>
   </div>
   <div class="card" style="margin-bottom:8px">
-    <div class="kpi-label" style="margin-bottom:10px">Talk Track — Platform Breakdown</div>
+    <div class="kpi-label" style="margin-bottom:10px">Talk Track — Platform Breakdown · All episodes</div>
     <div style="display:flex;flex-direction:column;gap:10px">
       ${TT_APPS.map(a=>`<div style="display:flex;align-items:center;gap:10px">
         <div style="width:150px;font-size:11px;color:${C.t2};flex-shrink:0">${a.app}</div>
@@ -852,7 +934,7 @@ function buildPodcast(){
   ${(podSeries==="all"||podSeries==="talktrack")?`
     ${podSeries==="all"?`<div style="font-size:11px;font-weight:700;color:${C.periwinkle};margin-bottom:8px;letter-spacing:.5px">TALK TRACK</div>`:""}
     ${epRows(TT_EPS,C.periwinkle)}`:""}
-  ${secHTML("📱","Platform Breakdown","DDOT — last 5 episodes · Buzzsprout data")}
+  ${secHTML("📱","Platform Breakdown","DDOT legacy account · all episodes (includes pre-split Talk Track listens)")}
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
     ${POD_APPS.map(a=>`<div style="display:flex;align-items:center;gap:10px">
       <div style="width:150px;font-size:11px;color:${C.t2};flex-shrink:0">${a.app}</div>
@@ -860,7 +942,7 @@ function buildPodcast(){
       <div style="width:65px;text-align:right;font-size:11px;font-weight:700;color:${C.t1};flex-shrink:0">${a.pct}% <span style="color:${C.t3};font-weight:400">(${a.count})</span></div>
     </div>`).join("")}
   </div>
-  ${storyHTML("Podcast — Key Takeaways","Don't Dwell On It's legacy account is at <strong style='color:"+C.green+"'>1,118 all-time downloads</strong>. Pull out the pre-split Talk Track episodes and DDOT on its own accounts for <strong style='color:"+C.green+"'>781</strong>. The Age of Visibility still leads at 298, and the June run of (Rail)Car Talk + From RACS to Rail Leasing has climbed to 44 each, tied with The Fast + the Cautious. September's Good Freight Hunting is at 20 in its first month. Talk Track's standalone account grew from 169 to <strong style='color:"+C.green+"'>217</strong> since the last update and pulled 79 downloads in the last 30 days, nearly even with DDOT's 80 on a much smaller base. Merger coverage keeps leading: Reading the Revised UP-NS Filing (35) is the top episode, and the two September drops added 40 between them. Apple Podcasts is the top app for both shows (41% DDOT, 43% Talk Track). Buzzsprout forecasts 26 downloads for the next DDOT episode and 23 for Talk Track.")}`;
+  ${storyHTML("Podcast — Key Takeaways","Don't Dwell On It's legacy account is at <strong style='color:"+C.green+"'>1,163 all-time downloads</strong>, or <strong style='color:"+C.green+"'>819</strong> from DDOT episodes alone (up from 781 in October). The Age of Visibility still leads at 299. Good Freight Hunting climbed from 20 to 26, and October's How to Lose a Shipper in 10 Days opened at 13 in its first week. Talk Track's standalone account reached <strong style='color:"+C.green+"'>241</strong>, or 585 counting its pre-split history, but with no new episode between Sep 21 and Nov 4 its last-30-day downloads fell from 79 to 24. Merger coverage still leads Talk Track: Reading the Revised UP-NS Filing (37) is the top episode. With all-episode data now in, Apple Podcasts is 46% of DDOT listens and 37% of Talk Track, and iPhone is the top device for both (63% / 43%). Talk Track skews more toward computers (30% vs. 22%), consistent with a news-driven, at-work audience. Buzzsprout forecasts 26 downloads for the next DDOT episode and 22 for Talk Track.")}`;
 }
 
 function buildConsist(){
@@ -965,9 +1047,9 @@ function renderCharts(){
     } else if(!["jun","jul"].includes(period)){
       const el=document.getElementById("chartGA");
       if(el){
-        let data=period==="jan"?GA_JAN:period==="feb"?GA_FEB:period==="mar"?GA_MAR:period==="apr"?GA_APR:period==="may"?GA_MAY:period==="aug"?GA_AUG:[...GA_JAN,...GA_FEB,...GA_MAR,...GA_APR,...GA_MAY,...GA_AUG];
+        let data=period==="jan"?GA_JAN:period==="feb"?GA_FEB:period==="mar"?GA_MAR:period==="apr"?GA_APR:period==="may"?GA_MAY:period==="aug"?GA_AUG:period==="sep"?GA_SEP:period==="oct"?GA_OCT:[...GA_JAN,...GA_FEB,...GA_MAR,...GA_APR,...GA_MAY,...GA_AUG];
         if(period==="ytd"){const step=3;data=data.filter((_,i)=>i%step===0);}
-        charts.ga=new Chart(el,{type:"line",data:{labels:data.map((_,i)=>i+1+""),datasets:[{label:"Sessions",data,borderColor:C.green,backgroundColor:C.green+"22",borderWidth:2,pointRadius:0,fill:true,tension:.3}]},options:{...base,scales:{x:{ticks:{...tick,maxTicksLimit:15},grid:{color:grid}},y:{ticks:tick,grid:{color:grid},beginAtZero:true}}}});
+        charts.ga=new Chart(el,{type:"line",data:{labels:data.map((_,i)=>i+1+""),datasets:[{label:["sep","oct"].includes(period)?"Active users":"Sessions",data,borderColor:C.green,backgroundColor:C.green+"22",borderWidth:2,pointRadius:0,fill:true,tension:.3}]},options:{...base,scales:{x:{ticks:{...tick,maxTicksLimit:15},grid:{color:grid}},y:{ticks:tick,grid:{color:grid},beginAtZero:true}}}});
       }
     }
   }
